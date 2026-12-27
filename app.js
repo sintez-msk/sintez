@@ -40,7 +40,7 @@ function setActiveNav() {
 }
 
 async function loadIndex() {
-  const res = await fetch("./data/index.json");
+  const res = await fetch("./data/index.json?v=my5skfe4");
   INDEX = await res.json();
   sideStats.innerHTML = `
     <div>${INDEX.stats.notes} заметок</div>
@@ -173,7 +173,7 @@ function renderLibrary(folder = "") {
 
 async function renderNote(path) {
   view.innerHTML = `<p class="muted">Открываю заметку…</p>`;
-  const res = await fetch("./data/notes/" + await fileKey(path) + ".json");
+  const res = await fetch("./data/notes/" + await fileKey(path) + ".json?v=my5skfe4");
   if (!res.ok) {
     view.innerHTML = `<section class="hero"><h1>Заметка не найдена</h1><p>${escapeHtml(path)}</p></section>`;
     return;
@@ -207,7 +207,7 @@ async function renderNote(path) {
 
 async function renderCanvas(path) {
   view.innerHTML = `<p class="muted">Открываю холст…</p>`;
-  const res = await fetch("./data/canvases/" + await fileKey(path) + ".json");
+  const res = await fetch("./data/canvases/" + await fileKey(path) + ".json?v=my5skfe4");
   if (!res.ok) {
     view.innerHTML = `<section class="hero"><h1>Холст не найден</h1></section>`;
     return;
@@ -291,7 +291,7 @@ async function renderGraph(focus = "") {
       <aside class="graph-side" id="graphSide"></aside>
     </div>
   `;
-  const res = await fetch(focus ? "./data/graphs/" + await fileKey(focus) + ".json" : "./data/graph.json");
+  const res = await fetch((focus ? "./data/graphs/" + await fileKey(focus) + ".json" : "./data/graph.json") + "?v=my5skfe4");
   let data = await res.json();
   if (data.mode === "local" && window.innerWidth < 760) {
     const keep = new Set([data.focus, ...data.nodes.filter((n) => n.path !== data.focus).slice(0, 12).map((n) => n.path)]);
