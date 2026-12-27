@@ -228,7 +228,7 @@ async function renderCanvas(path) {
     const y1 = a.y + a.height / 2 - minY;
     const x2 = b.x + b.width / 2 - minX;
     const y2 = b.y + b.height / 2 - minY;
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(212,162,90,.45)" stroke-width="2" />`;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(154,106,36,.5)" stroke-width="2" />`;
   }).join("");
   view.innerHTML = `
     <section class="hero"><h1>${escapeHtml(path.split("/").pop().replace(/\.canvas$/, ""))}</h1><p>Холст Obsidian. Карточка заметки открывается кликом.</p></section>
@@ -251,18 +251,18 @@ async function renderCanvas(path) {
 }
 
 const FOLDER_COLORS = {
-  "64 ИВДИВО": "#d4a25a",
-  "Тезаурус Синтеза": "#9b8ad4",
-  "Учение Синтеза": "#6fb3a8",
-  "Практикование": "#d9898a",
-  "Файлы": "#8fb4e0",
-  "Стандарты Синтеза": "#c9a36a",
-  "Глоссарий Синтеза": "#b7c27a",
-  "90 Источники": "#c08ab8",
+  "64 ИВДИВО": "#b8862e",
+  "Тезаурус Синтеза": "#6d5bb0",
+  "Учение Синтеза": "#2f8a7c",
+  "Практикование": "#c45d60",
+  "Файлы": "#3f74b0",
+  "Стандарты Синтеза": "#a57a32",
+  "Глоссарий Синтеза": "#6f8a2e",
+  "90 Источники": "#a15d98",
 };
 
 function folderColor(folder) {
-  return FOLDER_COLORS[folder] || "#c5c0b4";
+  return FOLDER_COLORS[folder] || "#8a8174";
 }
 
 function shortGraphTitle(title, limit = 22) {
@@ -404,7 +404,7 @@ function drawGraph(svg, side, data) {
         const label = labelPlacement(n, labelMode);
         const title = shortGraphTitle(n.title, window.innerWidth < 760 ? 16 : 22);
         const plate = n.side === "center"
-          ? `<rect x="${n.x - title.length * 3.6}" y="${label.y - 11}" width="${title.length * 7.2}" height="20" rx="6" fill="#0c0f18"></rect>`
+          ? `<rect x="${n.x - title.length * 3.6}" y="${label.y - 11}" width="${title.length * 7.2}" height="20" rx="6" fill="#efe6d6"></rect>`
           : "";
         return `<g class="graph-node${dim ? " dim" : ""}" data-path="${escapeHtml(n.path)}">
           <circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${folderColor(n.folder)}"></circle>
