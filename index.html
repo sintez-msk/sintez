@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Учение Синтеза ИВО</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <a class="brand" href="#/">
+          <span class="brand-mark">С</span>
+          <span>
+            <strong>Учение Синтеза ИВО</strong>
+          </span>
+        </a>
+        <nav class="nav">
+          <a href="#/" data-nav="home">Старт</a>
+          <a href="#/map" data-nav="map">Карта</a>
+          <a href="#/64" data-nav="64">64 ИВДИВО</a>
+          <a href="#/thesaurus" data-nav="thesaurus">Тезаурус</a>
+          <a href="#/graph" data-nav="graph">Граф</a>
+          <a href="#/library" data-nav="library">Все заметки</a>
+        </nav>
+        <div class="side-stats" id="sideStats"></div>
+      </aside>
+      <div class="main">
+        <header class="topbar">
+          <button class="icon-btn" id="menuBtn" type="button" aria-label="Меню">☰</button>
+          <label class="search">
+            <span>Поиск</span>
+            <input id="searchInput" type="search" placeholder="Найти заметку, Часть, понятие…" autocomplete="off" />
+          </label>
+          <div id="searchPanel" class="search-panel" hidden></div>
+        </header>
+        <main id="view" class="view"></main>
+      </div>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
